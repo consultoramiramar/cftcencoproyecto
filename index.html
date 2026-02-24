@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Costos y Márgenes (PYME) • KPI v3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <!-- LOGIN -->
+  <div id="loginOverlay" class="login-overlay" aria-label="Inicio de sesión">
+
+    <!-- Left decorative panel -->
+    <div class="login-panel-left">
+      <div class="login-deco-ring"></div>
+      <div class="login-deco-ring"></div>
+      <div class="login-deco-ring"></div>
+      <div class="login-left-content">
+        <div class="login-left-badge">
+          <span class="login-left-badge-dot"></span>
+          <span>Herramienta activa</span>
+        </div>
+        <h1 class="login-left-headline">
+          Calcula tus costos<br>y márgenes <em>con precisión</em>
+        </h1>
+        <p class="login-left-desc">
+          Controla tus gastos, proyecta utilidades y toma decisiones inteligentes para tu PYME.
+        </p>
+        <div class="login-left-stats">
+          <div class="login-stat">
+            <div class="login-stat__num">IVA</div>
+            <div class="login-stat__label">19% incluido</div>
+          </div>
+          <div class="login-stat">
+            <div class="login-stat__num">POS</div>
+            <div class="login-stat__label">Con interés</div>
+          </div>
+          <div class="login-stat">
+            <div class="login-stat__num">KPI</div>
+            <div class="login-stat__label">En tiempo real</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="login-panel-right">
+      <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+
+        <div class="login-brand">
+          <div class="login-logo" aria-hidden="true">KPI</div>
+          <div class="login-brandtext">
+            <div class="login-appname">Costos y Márgenes</div>
+            <div class="login-tagline">PYME · Chile</div>
+          </div>
+        </div>
+
+        <div class="login-divider"></div>
+
+        <h2 id="loginTitle" class="login-title">Bienvenido</h2>
+        <p class="login-subtitle-text">Ingresa tus credenciales para continuar</p>
+
+        <div class="login-field">
+          <label for="loginUser">Usuario</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input id="loginUser" type="text" inputmode="text" autocomplete="username" placeholder="Ingresa tu usuario">
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="loginPass">Contraseña</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••">
+          </div>
+        </div>
+
+        <button id="loginBtn" class="login-btn" type="button">
+          <span class="login-btn-text">
+            Ingresar
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <p id="loginError" class="login-error" aria-live="polite"></p>
+
+      </div>
+    </div>
+
+  </div>
+
+<!-- App Bar -->
+  <header class="appbar" role="banner">
+    <div class="appbar__left">
+      <button class="seg-btn is-active" type="button" data-tab="calc" aria-current="page">Calculadora</button>
+      <button class="seg-btn" type="button" data-tab="kpi">KPIs</button>
+    </div>
+
+    <div class="appbar__center">
+      <div class="title">COSTOS Y MÁRGENES (PYME)</div>
+      <div class="subtitle">Calcula el costo real y tu ganancia.</div>
+    </div>
+
+    <div class="appbar__right">
+      <span class="pill-mini">IVA 19%</span>
+    </div>
+  </header>
+
+  <main class="screen">
+    <section class="sheet" aria-label="App de costos y márgenes">
+
+      <!-- TAB: CALCULADORA -->
+      <div class="tab is-active" id="tab-calc" role="tabpanel" aria-label="Calculadora">
+
+        <!-- 1 -->
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">1.</div>
+            <div class="section__title">GASTOS MENSUALES</div>
+          </div>
+
+          <div class="field">
+            <label for="g_arriendo">Arriendo</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_arriendo" inputmode="numeric" type="number" min="0" step="1" value="0"></div>
+          </div>
+
+          <div class="field">
+            <label for="g_sueldos">Sueldos (administración / ventas)</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_sueldos" inputmode="numeric" type="number" min="0" step="1" value="100000"></div>
+          </div>
+
+          <div class="field">
+            <label for="g_servicios">Luz / Agua / Gas</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_servicios" inputmode="numeric" type="number" min="0" step="1" value="300000"></div>
+          </div>
+
+          <div class="field">
+            <label for="g_internet">Internet / teléfono</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_internet" inputmode="numeric" type="number" min="0" step="1" value="30000"></div>
+          </div>
+
+          <div class="field">
+            <label for="g_merma">Merma</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_merma" inputmode="numeric" type="number" min="0" step="1" value="0"></div>
+          </div>
+
+          <div class="field">
+            <label for="g_otros">Otros gastos</label>
+            <div class="control"><span class="prefix">$</span>
+              <input id="g_otros" inputmode="numeric" type="number" min="0" step="1" value="0"></div>
+          </div>
+
+          <div class="mini-summary">
+            <div class="mini-row"><span>Total gastos <strong>brutos</strong></span><strong id="total_gastos_bruto">$0</strong></div>
+            <div class="mini-row"><span>Total gastos <strong>netos</strong> (÷1,19)</span><strong id="total_gastos_neto">$0</strong></div>
+            <div class="mini-row"><span>Costo fijo neto por unidad</span><strong id="costo_fijo_unidad">—</strong></div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">2.</div>
+            <div class="section__title">VENTAS Y MARGEN</div>
+          </div>
+
+          <div class="field">
+            <label for="unidades_mes">Unidades vendidas al mes (estimación)</label>
+            <div class="control">
+              <input id="unidades_mes" inputmode="numeric" class="units" type="number" min="1" step="1" value="800">
+              <span class="suffix">unid.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="margen_num">Margen deseado</label>
+              <div class="chip" id="margen_chip">30%</div>
+            </div>
+
+            <div class="control control--compact">
+              <span class="prefix">%</span>
+              <input id="margen_num" class="pctnum" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="30">
+              <span class="muted">sobre el precio neto</span>
+            </div>
+
+            <div class="chips">
+              <button type="button" class="chip-btn" data-m="10">10%</button>
+              <button type="button" class="chip-btn" data-m="20">20%</button>
+              <button type="button" class="chip-btn is-active" data-m="30">30%</button>
+              <button type="button" class="chip-btn" data-m="40">40%</button>
+              <button type="button" class="chip-btn" data-m="50">50%</button>
+            </div>
+
+            <p class="helper">Tip: toca un porcentaje para fijarlo rápido (más cómodo que un slider en celular).</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">3.</div>
+            <div class="section__title">DATOS DEL PRODUCTO</div>
+          </div>
+
+          <div class="field">
+            <label for="costo_bruto">Costo de compra bruto (proveedor)</label>
+            <div class="control">
+              <span class="prefix">$</span>
+              <input id="costo_bruto" inputmode="numeric" type="number" min="0" step="1" value="1000">
+            </div>
+          </div>
+
+          <div class="pillbox">
+            <div class="pillbox__row"><span>Costo de compra neto (÷1,19)</span><strong id="costo_neto">$0</strong></div>
+            <div class="pillbox__row">
+              <span>Interés POS</span>
+              <div class="inline">
+                <input id="tasa_pos" class="pos" type="number" inputmode="decimal" min="0" step="0.1" value="3.0">
+                <span class="muted">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">4.</div>
+            <div class="section__title">RESULTADOS</div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-row"><span>Precio recomendado neto</span><strong id="precio_neto">$0</strong></div>
+            <div class="result-row"><span>IVA (19%)</span><strong id="iva">$0</strong></div>
+            <div class="result-row"><span>Precio recomendado bruto</span><strong id="precio_bruto">$0</strong></div>
+            <div class="result-row"><span>Precio final (con Tarjeta POS)</span><strong id="precio_pos">$0</strong></div>
+          </div>
+
+          <details class="details">
+            <summary>Ver fórmula usada</summary>
+            <div class="details__body">
+              <p><strong>Precio Neto</strong> = (Costo Neto + Costo Fijo Neto/Unidad) ÷ (1 − Margen)</p>
+              <p class="muted">Gastos netos = gastos brutos ÷ 1,19. Margen: % sobre el precio neto.</p>
+            </div>
+          </details>
+        </div>
+
+      </div>
+
+      <!-- TAB: KPI -->
+      <div class="tab" id="tab-kpi" role="tabpanel" aria-label="KPIs">
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">📌</div>
+            <div class="section__title">KPIs PRINCIPALES</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Gastos netos mensuales</div>
+              <div class="kpi-value" id="k_gastos_neto">$0</div>
+              <div class="kpi-note">Gastos brutos ÷ 1,19.</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Costo fijo neto por unidad</div>
+              <div class="kpi-value" id="k_cf_unit">—</div>
+              <div class="kpi-note">Gastos netos ÷ unidades.</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Margen neto por unidad</div>
+              <div class="kpi-value" id="k_margen_unit">$0</div>
+              <div class="kpi-note">Precio neto − (costo neto + costo fijo/unit).</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Utilidad neta estimada mensual</div>
+              <div class="kpi-value" id="k_util_mensual">$0</div>
+              <div class="kpi-note">(Precio neto − costo neto)×unidades − gastos netos.</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Punto de equilibrio</div>
+              <div class="kpi-value" id="k_pe_units">—</div>
+              <div class="kpi-note">Gastos netos ÷ (precio neto − costo neto).</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Precio final con POS</div>
+              <div class="kpi-value" id="k_precio_pos">$0</div>
+              <div class="kpi-note">Bruto + interés POS.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__head">
+            <div class="section__num">✅</div>
+            <div class="section__title">LECTURA RÁPIDA</div>
+          </div>
+
+          <div class="tips">
+            <div class="tip">
+              <div class="tip__title">Si PE (punto equilibrio) es mayor que tus unidades</div>
+              <div class="tip__text">Vas a quedar corto para cubrir gastos fijos (te conviene subir unidades, bajar gastos o ajustar margen/precio).</div>
+            </div>
+            <div class="tip">
+              <div class="tip__title">Si el costo fijo por unidad está muy alto</div>
+              <div class="tip__text">Normalmente significa “pocas unidades” o “gastos altos”.</div>
+            </div>
+            <div class="tip">
+              <div class="tip__title">Margen por unidad bajo</div>
+              <div class="tip__text">Ojo con promociones, POS y costos variables: se comen la utilidad.</div>
+            </div>
+          </div>
+
+          <footer class="footnote">
+            <span class="muted">Todo se actualiza automáticamente al escribir.</span>
+          </footer>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const IVA = 1.19;
+    const $ = (id) => document.getElementById(id);
+
+    const fmtCLP = (n) => {
+      if (!isFinite(n)) return "—";
+      const x = Math.round(n);
+      return "$" + x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    };
+
+    const fmtInt = (n) => {
+      if (!isFinite(n)) return "—";
+      const x = Math.round(n);
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    };
+
+    const read = (id) => Number($(id).value || 0);
+
+    function setActiveTab(tabName) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("is-active", t.id === "tab-" + tabName));
+      document.querySelectorAll(".seg-btn").forEach(b => {
+        if (b.dataset.tab === tabName) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+    }
+
+    function setMargin(m) {
+      const v = Math.max(0, Math.min(80, Number(m)));
+      $("margen_num").value = v;
+      document.querySelectorAll(".chip-btn").forEach(btn => {
+        btn.classList.toggle("is-active", Number(btn.dataset.m) === Math.round(v));
+      });
+      calc();
+    }
+
+    function calc() {
+      const gastosBruto =
+        read("g_arriendo") +
+        read("g_sueldos") +
+        read("g_servicios") +
+        read("g_internet") +
+        read("g_merma") +
+        read("g_otros");
+
+      const gastosNeto = gastosBruto / IVA;
+
+      const unidades = Math.max(0, read("unidades_mes"));
+      const costoFijoUnidad = unidades > 0 ? (gastosNeto / unidades) : NaN;
+
+      const costoBruto = read("costo_bruto");
+      const costoNeto = costoBruto / IVA;
+
+      const margenPct = read("margen_num");
+      const margen = Math.min(Math.max(margenPct / 100, 0), 0.999);
+      $("margen_chip").textContent = (Math.round(margenPct*10)/10).toString().replace(".", ",") + "%";
+
+      const baseCosto = costoNeto + (isFinite(costoFijoUnidad) ? costoFijoUnidad : 0);
+      const precioNeto = (1 - margen) > 0 ? (baseCosto / (1 - margen)) : NaN;
+
+      const ivaMonto = precioNeto * (IVA - 1);
+      const precioBruto = precioNeto * IVA;
+
+      const tasaPosPct = read("tasa_pos");
+      const tasaPos = Math.max(0, tasaPosPct / 100);
+      const precioPos = precioBruto * (1 + tasaPos);
+
+      // KPIs adicionales
+      const margenUnit = isFinite(precioNeto) ? (precioNeto - baseCosto) : NaN;
+      const utilidadMensual = isFinite(precioNeto) ? ((precioNeto - costoNeto) * unidades - gastosNeto) : NaN;
+      const contribUnit = isFinite(precioNeto) ? (precioNeto - costoNeto) : NaN;
+      const peUnits = (isFinite(contribUnit) && contribUnit > 0) ? (gastosNeto / contribUnit) : NaN;
+
+      // Calculadora
+      $("total_gastos_bruto").textContent = fmtCLP(gastosBruto);
+      $("total_gastos_neto").textContent = fmtCLP(gastosNeto);
+      $("costo_fijo_unidad").textContent = isFinite(costoFijoUnidad) ? fmtCLP(costoFijoUnidad) : "—";
+      $("costo_neto").textContent = fmtCLP(costoNeto);
+
+      $("precio_neto").textContent = isFinite(precioNeto) ? fmtCLP(precioNeto) : "—";
+      $("iva").textContent = isFinite(ivaMonto) ? fmtCLP(ivaMonto) : "—";
+      $("precio_bruto").textContent = isFinite(precioBruto) ? fmtCLP(precioBruto) : "—";
+      $("precio_pos").textContent = isFinite(precioPos) ? fmtCLP(precioPos) : "—";
+
+      // KPI tab
+      $("k_gastos_neto").textContent = fmtCLP(gastosNeto);
+      $("k_cf_unit").textContent = isFinite(costoFijoUnidad) ? fmtCLP(costoFijoUnidad) : "—";
+      $("k_margen_unit").textContent = isFinite(margenUnit) ? fmtCLP(margenUnit) : "—";
+      $("k_util_mensual").textContent = isFinite(utilidadMensual) ? fmtCLP(utilidadMensual) : "—";
+      $("k_pe_units").textContent = isFinite(peUnits) ? (fmtInt(peUnits) + " unid.") : "—";
+      $("k_precio_pos").textContent = isFinite(precioPos) ? fmtCLP(precioPos) : "—";
+    }
+
+    // Tabs
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    });
+
+    // Chips de margen
+    document.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => setMargin(btn.dataset.m));
+    });
+
+    // Inputs -> cálculo en vivo
+    document.querySelectorAll("input").forEach(el => {
+      el.addEventListener("input", calc);
+      el.addEventListener("change", calc);
+    });
+
+    // init
+    setActiveTab("calc");
+    setMargin(30);
+    calc();
+
+    // Login simple (user/user)
+    (function(){
+      const overlay = document.getElementById("loginOverlay");
+      const u = document.getElementById("loginUser");
+      const p = document.getElementById("loginPass");
+      const btn = document.getElementById("loginBtn");
+      const err = document.getElementById("loginError");
+
+      function setError(msg){
+        err.textContent = msg || "";
+        const card = overlay.querySelector(".login-card");
+        card.classList.remove("is-shake");
+        if(msg){
+          // retrigger shake
+          void card.offsetWidth;
+          card.classList.add("is-shake");
+        }
+      }
+
+      function doLogin(){
+        const user = (u.value || "").trim();
+        const pass = (p.value || "").trim();
+        if(user === "user" && pass === "user"){
+          overlay.style.display = "none";
+          setError("");
+        } else {
+          setError("Usuario o contraseña incorrectos");
+        }
+      }
+
+      btn.addEventListener("click", doLogin);
+      [u,p].forEach(el => el.addEventListener("keydown", (e)=>{
+        if(e.key === "Enter") doLogin();
+      }));
+
+      // focus on open
+      window.addEventListener("load", ()=>{ u.focus(); });
+    })();
+
+  </script>
+</body>
+</html>
